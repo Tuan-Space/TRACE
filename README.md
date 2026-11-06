@@ -1,4 +1,39 @@
-# Molecular Substructure Mining
+# TRACE: Transcriptomic and Chemical profiling for Explainable analysis of botanical extracts
+
+Code accompanying the TRACE research framework for prioritizing bioactive botanical extracts and investigating their constituent chemical substructures. The repository includes two complementary workflows: transcriptomics-based cytotoxicity prediction and molecular substructure mining.
+
+## Transcriptomics-based cytotoxicity prediction
+
+**Script:** [`TRACE.py`](TRACE.py) (uploaded research script, preserved without code changes).
+
+This script trains a random-forest classifier using drug-induced gene-expression profiles and continuous `LN_IC50` values, evaluates it using nested stratified cross-validation, and ranks independent test samples by predicted high-cytotoxicity probability. It performs **20-gene feature selection by absolute Pearson correlation with continuous `LN_IC50`**, reselecting features inside each inner training fold to reduce leakage.
+
+### Input and configuration
+
+- `train.csv`: rows are training samples; the first column is the sample identifier (CSV index); gene-expression columns are features; `LN_IC50` is the continuous response and **must be the final column** because the script takes `train.iloc[:, :-1]` as features.
+- `test.csv`: rows are samples to rank; the first column is the sample identifier; its feature columns must include the genes selected from training. No `LN_IC50` column is required.
+- Edit `ROOT = "*"` in `TRACE.py` to point to the directory containing these files **before running**. The code is intentionally retained as provided; the asterisk is a placeholder, not a ready-to-use path.
+- The classification rule is `LN_IC50 < 1.6` → high cytotoxicity (class 1); otherwise class 0. The predicted probability refers to class 1.
+
+### Evaluation and outputs
+
+- Outer **5-fold** stratified cross-validation estimates generalization performance using out-of-fold (OOF) predictions.
+- Inner **4-fold** stratified cross-validation performs gene reselection and hyperparameter search, with mean ROC-AUC as the selection criterion.
+- Reported metrics include ROC-AUC, average precision (PR-AUC/AP), accuracy, balanced accuracy, MCC, per-class precision/recall/F1, Brier score, and calibration statistics.
+- Gene-selection frequency and chosen hyperparameters are recorded for each outer fold.
+- Finally, the script tunes and fits a model using the full training set and produces a ranked test-set prediction table.
+
+Generated Excel tables and a PDF calibration plot are written to `<ROOT>/nested_cv/`. These are generated results, not bundled datasets.
+
+**Additional Python requirements:** `numpy`, `pandas`, `scikit-learn`, `matplotlib`, and `openpyxl`. With the input CSV files in place and `ROOT` configured, run:
+
+```bash
+python TRACE.py
+```
+
+**Reproducibility note:** The script selects genes by absolute correlation with continuous `LN_IC50`; the accompanying manuscript describes 20-gene selection based on random-forest importance ranking. These should not be described as identical selection procedures. The repository does not currently include the training/test CSV datasets or a fully automated end-to-end manuscript reproduction pipeline.
+
+## Molecular substructure mining
 
 A research-oriented toolkit for mining, processing, organizing, visualizing, and classifying molecular substructures.
 
