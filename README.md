@@ -31,8 +31,6 @@ Generated Excel tables and a PDF calibration plot are written to `<ROOT>/nested_
 python TRACE.py
 ```
 
-**Reproducibility note:** The script selects genes by absolute correlation with continuous `LN_IC50`; the accompanying manuscript describes 20-gene selection based on random-forest importance ranking. These should not be described as identical selection procedures. The repository does not currently include the training/test CSV datasets or a fully automated end-to-end manuscript reproduction pipeline.
-
 ## Molecular substructure mining
 
 A research-oriented toolkit for mining, processing, organizing, visualizing, and classifying molecular substructures.
