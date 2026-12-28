@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-# ========== 05: Nested CV Random Forest Classification (index-parsed pert_id) ==========
-# pert_id parsed from train_x.index via regex BRD-[A-Z0-9]+.
-# Outer & inner CV use StratifiedGroupKFold(groups=pert_id).
-# Feature selection / RF tuning / final full model / test ranking logic unchanged.
-# Output: ./nested_cv_grouped/
+
 import os
 import warnings
 import re
