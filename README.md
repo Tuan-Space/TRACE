@@ -6,12 +6,13 @@ This script trains a random-forest classifier using drug-induced transcriptomic 
 
 ### Provided datasets
 
-The `data/` directory contains four data files:
+The `data/` directory contains five files:
 
 - `data/train.csv` — Training data, used for model training and evaluation.
 - `data/test.csv` — Test data, used for model prediction and sample ranking.
 - `data/SMILES.csv` — Molecular structures in a standard format (SMILES) corresponding to the complete training dataset.
 - `data/HCS_48h.csv` — Experimental cell viability data for 604 traditional Chinese medicines following 48 hours of treatment.
+- `data/SDF.rar` — RAR archive containing the standard SDF files for the 24 compounds described in the article.
 
 ### Input and configuration
 
